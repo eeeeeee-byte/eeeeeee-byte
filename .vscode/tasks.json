@@ -1,0 +1,34 @@
+{
+  // Terminal > Run Task...
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DJ Deck: run dev",
+      "detail": "Server on port 7374 (restarts on server.js changes) + app window. Ctrl+R in the window after editing public/.",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/dj-deck" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "DJ Deck: install to app",
+      "detail": "Copy this source into the app the desktop shortcut runs. Close DJ Deck first.",
+      "type": "shell",
+      "command": "npm run install-app",
+      "options": { "cwd": "${workspaceFolder}/dj-deck" },
+      "problemMatcher": []
+    },
+    {
+      "label": "DJ Deck: allow MIDI in dev window",
+      "type": "shell",
+      "command": "node prepare-profile.js",
+      "options": {
+        "cwd": "${workspaceFolder}/dj-deck",
+        "env": { "DJDECK_PORT": "7374", "DJDECK_PROFILE": "${env:LOCALAPPDATA}\\DJ Deck\\dev-profile" }
+      },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    }
+  ]
+}

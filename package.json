@@ -1,0 +1,20 @@
+{
+  "name": "yt-to-mp3",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Grab the YouTube video playing in your Chrome and save it as MP3",
+  "main": "yt-to-mp3.js",
+  "bin": {
+    "yt-to-mp3": "yt-to-mp3.js"
+  },
+  "files": [
+    "yt-to-mp3.js"
+  ],
+  "scripts": {
+    "start": "node yt-to-mp3.js"
+  },
+  "dependencies": {
+    "essentia.js": "^0.1.3",
+    "puppeteer-core": "^24.10.0"
+  }
+}

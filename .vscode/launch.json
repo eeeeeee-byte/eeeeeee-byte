@@ -1,0 +1,42 @@
+{
+  // F5 = "DJ Deck (debug)": runs the server on port 7374 and opens Edge with the debugger attached,
+  // so breakpoints work in both server.js and public/app.js. The installed app (port 7373) is untouched.
+  // Note: Windows lets only one program use the XDJ-AERO at a time; close the installed DJ Deck
+  // (and rekordbox) to test the controller here.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DJ Deck server",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dj-deck/server.js",
+      "env": { "DJDECK_PORT": "7374", "DJDECK_STAY": "1" },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "DJ Deck window",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:7374/",
+      "webRoot": "${workspaceFolder}/dj-deck/public",
+      "userDataDir": "${env:LOCALAPPDATA}\\DJ Deck\\dev-profile",
+      "runtimeArgs": ["--autoplay-policy=no-user-gesture-required", "--window-size=1500,960"],
+      "preLaunchTask": "DJ Deck: allow MIDI in dev window"
+    },
+    {
+      "name": "yt-to-mp3",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/yt-to-mp3.js",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "DJ Deck (debug)",
+      "configurations": ["DJ Deck server", "DJ Deck window"],
+      "stopAll": true
+    }
+  ]
+}

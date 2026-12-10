@@ -1,0 +1,12 @@
+{
+  "name": "dj-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-deck DJ app for the Pioneer XDJ-AERO: waveforms, mixer, MIDI control, headphone cue",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node server.js",
+    "install-app": "node install.js"
+  }
+}

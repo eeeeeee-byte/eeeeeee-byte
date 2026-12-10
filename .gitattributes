@@ -1,0 +1,6 @@
+* text=auto
+*.vbs text eol=crlf
+*.ps1 text eol=crlf
+*.ahk text eol=crlf
+*.ico binary
+*.png binary

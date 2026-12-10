@@ -1,0 +1,5 @@
+node_modules/
+*.log
+# compiled helpers (rebuilt from the .cs sources)
+*.exe
+dj-deck-icon-preview.png

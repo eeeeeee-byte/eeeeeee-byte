@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Deck</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">DJ DECK</div>
+    <span id="midiStatus" class="pill">Controller: starting…</span>
+    <div class="spacer"></div>
+    <label class="out">Sound out
+      <select id="outSelect"><option value="">Windows default</option></select>
+    </label>
+    <label class="out">Headphones
+      <select id="phonesSelect"><option value="">Off</option></select>
+    </label>
+    <button id="findOutputs" title="Windows only shows the device names after you allow access once">Find outputs</button>
+    <div class="master-meter" title="Master level"><b id="masterMeter"></b></div>
+  </header>
+
+  <section id="waves">
+    <div class="wave" data-deck="0"><canvas></canvas><span class="tag a">A</span></div>
+    <div class="wave" data-deck="1"><canvas></canvas><span class="tag b">B</span></div>
+    <button id="waveMode" class="wave-mode" title="Switch waveform colors">Colors: 3-band</button>
+    <div class="zoom-hint">scroll on the waves to zoom</div>
+  </section>
+
+  <main>
+    <section class="deck" data-deck="0"></section>
+    <section class="mixer" id="mixer"></section>
+    <section class="deck" data-deck="1"></section>
+  </main>
+
+  <section class="library">
+    <div class="lib-head">
+      <strong>Library</strong>
+      <input id="search" type="search" placeholder="Search title, key (8A) or BPM">
+      <label class="chk"><input id="matchOnly" type="checkbox"> Only keys that mix with the playing deck</label>
+      <span id="libInfo" class="dim"></span>
+      <button id="refresh">Refresh</button>
+    </div>
+    <div class="lib-main">
+      <div class="lib-scroll">
+        <table>
+          <thead><tr><th class="k" data-sort="key">Key</th><th class="n" data-sort="bpm">BPM</th><th data-sort="title">Title</th><th class="act">Load</th></tr></thead>
+          <tbody id="libBody"></tbody>
+        </table>
+      </div>
+      <aside class="activity"><h4>Controller activity</h4><ol id="activity"><li class="dim">Turn a knob on the XDJ-AERO…</li></ol></aside>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+
+  <div id="startOverlay" hidden>
+    <div class="card">
+      <h1>DJ Deck</h1>
+      <p>Click to turn on the sound.</p>
+      <button id="startBtn">Start</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
